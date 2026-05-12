@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Chatbot</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#1e3a8a,#0f172a);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .chat-container{
+            width:500px;
+            height:750px;
+            background:white;
+            border-radius:25px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .header{
+            background:#2563eb;
+            color:white;
+            padding:22px;
+            text-align:center;
+            font-size:26px;
+            font-weight:600;
+        }
+
+        .chat-box{
+            flex:1;
+            padding:20px;
+            overflow-y:auto;
+            background:#f1f5f9;
+        }
+
+        .message{
+            max-width:80%;
+            padding:14px;
+            margin:12px 0;
+            border-radius:18px;
+            line-height:1.6;
+            white-space:pre-line;
+        }
+
+        .user{
+            background:#2563eb;
+            color:white;
+            margin-left:auto;
+        }
+
+        .bot{
+            background:white;
+            border:1px solid #ddd;
+        }
+
+        .input-area{
+            padding:18px;
+            background:white;
+            border-top:1px solid #ddd;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border-radius:12px;
+            border:1px solid #ccc;
+            margin-bottom:12px;
+            outline:none;
+            font-size:15px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:12px;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        Healthcare AI Chatbot
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message bot">
+            Hello 👋
+            Describe your symptoms and enter your age.
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input type="number" id="age" placeholder="Enter your age">
+
+        <input type="text" id="msg" placeholder="Describe symptoms...">
+
+        <button onclick="sendMessage()">
+            Send Message
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    function sendMessage(){
+
+    let message=document.getElementById("msg").value;
+    let age=document.getElementById("age").value;
+
+    if(message==="" || age===""){
+        alert("Please enter age and symptoms");
+        return;
+    }
+
+    let chatBox=document.getElementById("chatBox");
+
+    chatBox.innerHTML += `
+    <div class="message user">
+    ${message}
+    </div>
+    `;
+
+    fetch(`/chat?message=${message}&age=${age}`)
+    .then(response=>response.text())
+    .then(data=>{
+
+    chatBox.innerHTML += `
+    <div class="message bot">
+    ${data}
+    </div>
+    `;
+
+    chatBox.scrollTop=chatBox.scrollHeight;
+
+    });
+
+    document.getElementById("msg").value="";
+
+    }
+
+</script>
+
+</body>
+</html>

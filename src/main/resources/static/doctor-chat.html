@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Consultation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#0f172a,#1e293b);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:1100px;
+            height:750px;
+            background:white;
+            border-radius:25px;
+            overflow:hidden;
+            display:flex;
+            box-shadow:0 15px 40px rgba(0,0,0,0.35);
+        }
+
+        .sidebar{
+            width:35%;
+            background:#1e293b;
+            color:white;
+            padding:25px;
+        }
+
+        .sidebar h2{
+            margin-bottom:30px;
+        }
+
+        .doctor{
+            background:#334155;
+            padding:18px;
+            border-radius:15px;
+            margin-bottom:20px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .doctor:hover{
+            background:#475569;
+        }
+
+        .doctor h3{
+            margin-bottom:5px;
+        }
+
+        .status{
+            color:#22c55e;
+            font-size:14px;
+        }
+
+        .chat-section{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .chat-header{
+            background:#2563eb;
+            color:white;
+            padding:20px;
+            font-size:22px;
+            font-weight:600;
+        }
+
+        .chat-box{
+            flex:1;
+            padding:20px;
+            overflow-y:auto;
+            background:#f1f5f9;
+        }
+
+        .message{
+            max-width:75%;
+            padding:14px;
+            margin:12px 0;
+            border-radius:15px;
+            line-height:1.5;
+        }
+
+        .user{
+            background:#2563eb;
+            color:white;
+            margin-left:auto;
+        }
+
+        .doctor-msg{
+            background:white;
+            border:1px solid #ddd;
+        }
+
+        .input-area{
+            display:flex;
+            padding:20px;
+            background:white;
+            border-top:1px solid #ddd;
+        }
+
+        .input-area input{
+            flex:1;
+            padding:14px;
+            border-radius:12px;
+            border:1px solid #ccc;
+            outline:none;
+        }
+
+        .input-area button{
+            margin-left:10px;
+            padding:14px 25px;
+            border:none;
+            background:#10b981;
+            color:white;
+            border-radius:12px;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>Available Doctors</h2>
+
+        <div class="doctor" onclick="selectDoctor('Dr. Sharma')">
+            <h3>Dr. Sharma</h3>
+            <p>General Physician</p>
+            <p class="status">● Online</p>
+        </div>
+
+        <div class="doctor" onclick="selectDoctor('Dr. Mehta')">
+            <h3>Dr. Mehta</h3>
+            <p>Cardiologist</p>
+            <p class="status">● Online</p>
+        </div>
+
+        <div class="doctor" onclick="selectDoctor('Dr. Patel')">
+            <h3>Dr. Patel</h3>
+            <p>Pediatrician</p>
+            <p class="status">● Online</p>
+        </div>
+
+    </div>
+
+    <div class="chat-section">
+
+        <div class="chat-header" id="doctorName">
+            Select a doctor
+        </div>
+
+        <div class="chat-box" id="chatBox">
+
+            <div class="message doctor-msg">
+                Welcome 👋
+                Choose a doctor to begin consultation.
+            </div>
+
+        </div>
+
+        <div class="input-area">
+
+            <input type="text" id="message" placeholder="Type your message...">
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    let selectedDoctor="";
+
+    function selectDoctor(name){
+
+    selectedDoctor=name;
+
+    document.getElementById("doctorName").innerText=name;
+
+    document.getElementById("chatBox").innerHTML += `
+    <div class="message doctor-msg">
+    You are now connected with ${name}
+    </div>
+    `;
+
+    }
+
+    function sendMessage(){
+
+    let input=document.getElementById("message");
+
+    let text=input.value.trim();
+
+    if(text==="") return;
+
+    let chatBox=document.getElementById("chatBox");
+
+    chatBox.innerHTML += `
+    <div class="message user">
+    ${text}
+    </div>
+    `;
+
+    setTimeout(()=>{
+
+    chatBox.innerHTML += `
+    <div class="message doctor-msg">
+    ${selectedDoctor || 'Doctor'}:
+    Please explain your symptoms in detail.
+    </div>
+    `;
+
+    chatBox.scrollTop=chatBox.scrollHeight;
+
+    },1000);
+
+    input.value="";
+
+    }
+
+</script>
+
+</body>
+</html>
